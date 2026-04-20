@@ -124,11 +124,17 @@
             padding: 32px 0 40px;
         }
 
+        .filter-stack {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
         .category-filter {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 24px;
+            margin-bottom: 0;
         }
 
         .category-btn {
@@ -153,6 +159,16 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
+            grid-auto-flow: dense;
+            align-items: start;
+        }
+
+        .grid-container.wide-only {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-container.wide-only .portfolio-item.is-wide {
+            grid-column: span 1;
         }
 
         .portfolio-item {
@@ -174,6 +190,17 @@
             overflow: hidden;
             border-bottom: 1px solid var(--border-color);
             background: var(--placeholder-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-wrapper.is-wide {
+            aspect-ratio: 16 / 9;
+        }
+
+        .thumb-wrapper.is-contain {
+            padding: 10px;
         }
 
         .thumb-wrapper img {
@@ -184,6 +211,19 @@
             -webkit-user-drag: none;
             user-select: none;
             -webkit-touch-callout: none;
+            transition: transform 0.2s ease;
+        }
+
+        .thumb-wrapper.is-contain img {
+            object-fit: contain;
+        }
+
+        .portfolio-item.is-wide {
+            grid-column: span 2;
+        }
+
+        .portfolio-item.is-hoverable:hover .thumb-wrapper img {
+            transform: scale(1.02);
         }
 
         .thumb-empty {
@@ -352,6 +392,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .portfolio-item.is-wide {
+                grid-column: span 1;
+            }
+
             .back-to-top {
                 right: 14px;
                 bottom: 14px;
@@ -374,12 +418,9 @@
     </header>
 
     <main>
-        <div class="category-filter" id="categoryFilter">
-            <button class="category-btn active" type="button" data-category="all">ALL</button>
-            <button class="category-btn" type="button" data-category="gui">GUI</button>
-            <button class="category-btn" type="button" data-category="item">아이템</button>
-            <button class="category-btn" type="button" data-category="illustration">일러스트</button>
-            <button class="category-btn" type="button" data-category="3d-modeling">3D모델링</button>
+        <div class="filter-stack">
+            <div class="category-filter" id="mainCategoryFilter"></div>
+            <div class="category-filter" id="subCategoryFilter"></div>
         </div>
 
         <div class="grid-container" id="portfolioGrid">
@@ -404,11 +445,91 @@
     <script>
         const projects = [
             {
+                id: 19,
+                title: "프로필 일러스트",
+                date: "2026-04-20",
+                mainCategory: "illustration",
+                subCategory: "profile",
+                thumbnail: "assets/works/illustration/profile/profile.png",
+                thumbnailStyle: "square",
+                description: "프로필용 일러스트 작업물입니다.",
+                images: [
+                    "assets/works/illustration/profile/profile.png"
+                ]
+            },
+            {
+                id: 20,
+                title: "방송화면 일러스트",
+                date: "2026-04-19",
+                mainCategory: "illustration",
+                subCategory: "stream-screen",
+                thumbnail: "assets/works/illustration/stream-screen/stream-screen.png",
+                thumbnailStyle: "wide",
+                description: "방송 화면용 일러스트 작업물입니다.",
+                images: [
+                    "assets/works/illustration/stream-screen/stream-screen.png"
+                ]
+            },
+            {
+                id: 21,
+                title: "서버 이미지 방송화면",
+                date: "2026-04-18",
+                mainCategory: "illustration",
+                subCategory: "stream-screen",
+                thumbnail: "assets/works/illustration/stream-screen/server-stream-screen.png",
+                thumbnailStyle: "wide",
+                description: "서버 이미지용 방송화면 작업물입니다.",
+                images: [
+                    "assets/works/illustration/stream-screen/server-stream-screen.png"
+                ]
+            },
+            {
+                id: 22,
+                title: "구독 뱃지 일러스트",
+                date: "2026-04-17",
+                mainCategory: "illustration",
+                subCategory: "subscriber-badge",
+                thumbnail: "assets/works/illustration/subscriber-badge/subscriber-badge.png",
+                thumbnailStyle: "square",
+                description: "구독 뱃지용 일러스트 작업물입니다.",
+                images: [
+                    "assets/works/illustration/subscriber-badge/subscriber-badge.png"
+                ]
+            },
+            {
+                id: 23,
+                title: "썸네일 1",
+                date: "2026-04-16",
+                mainCategory: "illustration",
+                subCategory: "thumbnail",
+                thumbnail: "assets/works/illustration/thumbnail/thumbnail-1.png",
+                thumbnailStyle: "wide-hover",
+                description: "썸네일 작업물 1입니다.",
+                images: [
+                    "assets/works/illustration/thumbnail/thumbnail-1.png"
+                ]
+            },
+            {
+                id: 24,
+                title: "썸네일 2",
+                date: "2026-04-15",
+                mainCategory: "illustration",
+                subCategory: "thumbnail",
+                thumbnail: "assets/works/illustration/thumbnail/thumbnail-2.png",
+                thumbnailStyle: "wide-hover",
+                description: "썸네일 작업물 2입니다.",
+                images: [
+                    "assets/works/illustration/thumbnail/thumbnail-2.png"
+                ]
+            },
+            {
                 id: 1,
                 title: "휘리릭 - 메뉴 GUI",
                 date: "2026-04-18",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/menu-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 메뉴 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/menu-gui.png"
@@ -418,8 +539,10 @@
                 id: 2,
                 title: "휘리릭 - 거래소 GUI",
                 date: "2026-04-17",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/market-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 거래소 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/market-gui.png"
@@ -429,8 +552,10 @@
                 id: 3,
                 title: "휘리릭 - 랭킹 GUI",
                 date: "2026-04-16",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/ranking-gui-1.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 랭킹 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/ranking-gui-1.png"
@@ -440,8 +565,10 @@
                 id: 4,
                 title: "휘리릭 - 랭킹 상세 GUI",
                 date: "2026-04-15",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/ranking-gui-2.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 랭킹 상세 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/ranking-gui-2.png"
@@ -451,8 +578,10 @@
                 id: 5,
                 title: "휘리릭 - 직업 GUI",
                 date: "2026-04-14",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/jobs-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 직업 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/jobs-gui.png"
@@ -462,8 +591,10 @@
                 id: 6,
                 title: "휘리릭 - 집 GUI",
                 date: "2026-04-13",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/home-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 집 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/home-gui.png"
@@ -473,8 +604,10 @@
                 id: 7,
                 title: "휘리릭 - 수리 GUI",
                 date: "2026-04-12",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/repair-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 수리 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/repair-gui.png"
@@ -484,8 +617,10 @@
                 id: 8,
                 title: "휘리릭 - 환생 GUI",
                 date: "2026-04-11",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/rebirth-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 환생 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/rebirth-gui.png"
@@ -495,8 +630,10 @@
                 id: 9,
                 title: "휘리릭 - 초월 GUI",
                 date: "2026-04-10",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwiririk/transcendence-gui.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 초월 GUI 타일입니다.",
                 images: [
                     "assets/works/hwiririk/transcendence-gui.png"
@@ -506,8 +643,10 @@
                 id: 10,
                 title: "휘리릭 - 코인 아이템",
                 date: "2026-04-09",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwiririk/coin-item.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 코인 아이템 타일입니다.",
                 images: [
                     "assets/works/hwiririk/coin-item.png"
@@ -517,8 +656,10 @@
                 id: 11,
                 title: "휘리릭 - 쿠폰 아이템",
                 date: "2026-04-08",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwiririk/coupon-item.png",
+                thumbnailStyle: "square",
                 description: "휘리릭 최신 작업물의 쿠폰 아이템 타일입니다.",
                 images: [
                     "assets/works/hwiririk/coupon-item.png"
@@ -528,8 +669,10 @@
                 id: 12,
                 title: "휘토피아 - 세공 GUI",
                 date: "2026-04-07",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwitopia/crafting-gui.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 세공 GUI 타일입니다.",
                 images: [
                     "assets/works/hwitopia/crafting-gui.png"
@@ -539,8 +682,10 @@
                 id: 13,
                 title: "휘토피아 - 숯 GUI",
                 date: "2026-04-06",
-                category: "gui",
+                mainCategory: "minecraft",
+                subCategory: "gui",
                 thumbnail: "assets/works/hwitopia/charcoal-gui.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 숯 GUI 타일입니다.",
                 images: [
                     "assets/works/hwitopia/charcoal-gui.png"
@@ -550,8 +695,10 @@
                 id: 14,
                 title: "휘토피아 - 물고기 아이템",
                 date: "2026-04-05",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwitopia/fish-item.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 물고기 아이템 타일입니다.",
                 images: [
                     "assets/works/hwitopia/fish-item.png"
@@ -561,8 +708,10 @@
                 id: 15,
                 title: "휘토피아 - 보석 아이템",
                 date: "2026-04-04",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwitopia/gem-item.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 보석 아이템 타일입니다.",
                 images: [
                     "assets/works/hwitopia/gem-item.png"
@@ -572,8 +721,10 @@
                 id: 16,
                 title: "휘토피아 - 음식 아이템",
                 date: "2026-04-03",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwitopia/food-item.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 음식 아이템 타일입니다.",
                 images: [
                     "assets/works/hwitopia/food-item.png"
@@ -583,8 +734,10 @@
                 id: 17,
                 title: "휘토피아 - 펫 아이템",
                 date: "2026-04-02",
-                category: "item",
+                mainCategory: "minecraft",
+                subCategory: "item",
                 thumbnail: "assets/works/hwitopia/pet-item.png",
+                thumbnailStyle: "square",
                 description: "휘토피아 이전 작업물의 펫 아이템 타일입니다.",
                 images: [
                     "assets/works/hwitopia/pet-item.png"
@@ -594,8 +747,10 @@
                 id: 18,
                 title: "유튜브 일러스트",
                 date: "2026-04-01",
-                category: "illustration",
+                mainCategory: "illustration",
+                subCategory: "illustration",
                 thumbnail: "assets/works/youtube-illustration/youtube-illustration.png",
+                thumbnailStyle: "square",
                 description: "유튜브용 일러스트 작업물 타일입니다.",
                 images: [
                     "assets/works/youtube-illustration/youtube-illustration.png"
@@ -610,9 +765,56 @@
         const discordCopyButton = document.getElementById("discordCopyButton");
         const homeButton = document.getElementById("homeButton");
         const backToTopButton = document.getElementById("backToTopButton");
-        const categoryFilter = document.getElementById("categoryFilter");
-        const categoryButtons = document.querySelectorAll(".category-btn");
-        let activeCategory = "all";
+        const mainCategoryFilter = document.getElementById("mainCategoryFilter");
+        const subCategoryFilter = document.getElementById("subCategoryFilter");
+        const mainCategoryDefinitions = [
+            { id: "all", label: "ALL" },
+            { id: "illustration", label: "일러스트" },
+            { id: "minecraft", label: "마크" }
+        ];
+        const subCategoryDefinitions = {
+            all: [
+                { id: "all", label: "전체" },
+                { id: "profile", label: "프로필" },
+                { id: "stream-screen", label: "방송화면" },
+                { id: "thumbnail", label: "썸네일" },
+                { id: "subscriber-badge", label: "구독뱃지" },
+                { id: "illustration", label: "일러스트" },
+                { id: "gui", label: "GUI" },
+                { id: "item", label: "아이템" },
+                { id: "3d-modeling", label: "3D모델링" }
+            ],
+            illustration: [
+                { id: "all", label: "전체" },
+                { id: "profile", label: "프로필" },
+                { id: "stream-screen", label: "방송화면" },
+                { id: "thumbnail", label: "썸네일" },
+                { id: "subscriber-badge", label: "구독뱃지" },
+                { id: "illustration", label: "일러스트" }
+            ],
+            minecraft: [
+                { id: "all", label: "전체" },
+                { id: "gui", label: "GUI" },
+                { id: "item", label: "아이템" },
+                { id: "3d-modeling", label: "3D모델링" }
+            ]
+        };
+        const mainCategoryPriority = {
+            illustration: 2,
+            minecraft: 1
+        };
+        const subCategoryPriority = {
+            profile: 5,
+            "stream-screen": 4,
+            "subscriber-badge": 3,
+            thumbnail: 2,
+            illustration: 1,
+            gui: 3,
+            item: 2,
+            "3d-modeling": 1
+        };
+        let activeMainCategory = "all";
+        let activeSubCategory = "all";
 
         function parseDate(value) {
             return new Date(value + "T00:00:00");
@@ -626,16 +828,37 @@
             return year + "." + month + "." + day;
         }
 
+        function sortValue(map, key) {
+            return map[key] || 0;
+        }
+
         function sortedProjects() {
-            return [...projects].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+            return [...projects].sort((a, b) => {
+                const mainDiff = sortValue(mainCategoryPriority, b.mainCategory) - sortValue(mainCategoryPriority, a.mainCategory);
+                if (mainDiff !== 0) {
+                    return mainDiff;
+                }
+
+                const subDiff = sortValue(subCategoryPriority, b.subCategory) - sortValue(subCategoryPriority, a.subCategory);
+                if (subDiff !== 0) {
+                    return subDiff;
+                }
+
+                return parseDate(b.date) - parseDate(a.date);
+            });
+        }
+
+        function availableSubCategories() {
+            return subCategoryDefinitions[activeMainCategory];
         }
 
         function filteredProjects() {
             const sorted = sortedProjects();
-            if (activeCategory === "all") {
-                return sorted;
-            }
-            return sorted.filter(project => project.category === activeCategory);
+            return sorted.filter(project => {
+                const matchesMain = activeMainCategory === "all" || project.mainCategory === activeMainCategory;
+                const matchesSub = activeSubCategory === "all" || project.subCategory === activeSubCategory;
+                return matchesMain && matchesSub;
+            });
         }
 
         function createEmptyThumb() {
@@ -650,12 +873,51 @@
             return empty;
         }
 
+        function renderFilterButtons(container, buttons, activeId, dataKey) {
+            container.innerHTML = "";
+
+            buttons.forEach(buttonConfig => {
+                const button = document.createElement("button");
+                button.className = "category-btn";
+                button.type = "button";
+                button.innerText = buttonConfig.label;
+                button.dataset[dataKey] = buttonConfig.id;
+                button.classList.toggle("active", buttonConfig.id === activeId);
+                container.appendChild(button);
+            });
+        }
+
+        function renderCategoryFilters() {
+            renderFilterButtons(mainCategoryFilter, mainCategoryDefinitions, activeMainCategory, "mainCategory");
+
+            const visibleSubCategories = availableSubCategories();
+            if (!visibleSubCategories.some(subCategory => subCategory.id === activeSubCategory)) {
+                activeSubCategory = "all";
+            }
+
+            renderFilterButtons(subCategoryFilter, visibleSubCategories, activeSubCategory, "subCategory");
+        }
+
         function renderPortfolio() {
+            const visibleProjects = filteredProjects();
+            const isWideOnly = visibleProjects.length > 0 && visibleProjects.every(project =>
+                project.thumbnailStyle === "wide" || project.thumbnailStyle === "wide-hover"
+            );
+
+            gridContainer.classList.toggle("wide-only", isWideOnly);
             gridContainer.innerHTML = "";
 
-            filteredProjects().forEach(project => {
+            visibleProjects.forEach(project => {
                 const item = document.createElement("div");
                 item.className = "portfolio-item";
+
+                if (project.thumbnailStyle === "wide" || project.thumbnailStyle === "wide-hover") {
+                    item.classList.add("is-wide");
+                }
+
+                if (project.thumbnailStyle === "wide-hover") {
+                    item.classList.add("is-hoverable");
+                }
 
                 item.innerHTML = `
                     <div class="thumb-wrapper"></div>
@@ -667,10 +929,16 @@
 
                 const thumbWrapper = item.querySelector(".thumb-wrapper");
 
+                if (project.thumbnailStyle === "wide" || project.thumbnailStyle === "wide-hover") {
+                    thumbWrapper.classList.add("is-wide", "is-contain");
+                }
+
                 if (project.thumbnail) {
                     const img = document.createElement("img");
                     img.src = project.thumbnail;
                     img.alt = project.title + " 썸네일";
+                    img.loading = "lazy";
+                    img.decoding = "async";
                     img.onerror = function () {
                         this.replaceWith(createEmptyThumb());
                     };
@@ -696,6 +964,8 @@
                     const img = document.createElement("img");
                     img.src = imgSrc;
                     img.alt = project.title + " 상세 이미지";
+                    img.loading = "lazy";
+                    img.decoding = "async";
                     img.onerror = function () {
                         this.replaceWith(createEmptyModalImage());
                     };
@@ -758,23 +1028,30 @@
 
         discordCopyButton.onclick = copyDiscord;
         closeModalBtn.onclick = closeModal;
-        categoryFilter.onclick = (e) => {
+        mainCategoryFilter.onclick = (e) => {
             const button = e.target.closest(".category-btn");
             if (!button) return;
 
-            activeCategory = button.dataset.category;
-            categoryButtons.forEach(categoryButton => {
-                categoryButton.classList.toggle("active", categoryButton.dataset.category === activeCategory);
-            });
+            activeMainCategory = button.dataset.mainCategory;
+            activeSubCategory = "all";
+            renderCategoryFilters();
+            renderPortfolio();
+        };
+
+        subCategoryFilter.onclick = (e) => {
+            const button = e.target.closest(".category-btn");
+            if (!button) return;
+
+            activeSubCategory = button.dataset.subCategory;
+            renderCategoryFilters();
             renderPortfolio();
         };
 
         homeButton.onclick = () => {
-            activeCategory = "all";
-            categoryButtons.forEach(categoryButton => {
-                categoryButton.classList.toggle("active", categoryButton.dataset.category === "all");
-            });
+            activeMainCategory = "all";
+            activeSubCategory = "all";
             closeModal();
+            renderCategoryFilters();
             renderPortfolio();
             window.scrollTo({ top: 0, behavior: "smooth" });
         };
@@ -811,6 +1088,7 @@
             }
         });
 
+        renderCategoryFilters();
         renderPortfolio();
         updateBackToTopButton();
     </script>
